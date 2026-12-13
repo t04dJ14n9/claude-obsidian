@@ -30,7 +30,9 @@ DEFAULT_CAPABILITIES_CONTRACT = Path("config/capabilities.json")
 CAPABILITY_STATES = ("available", "configured", "verified", "degraded")
 CAPABILITY_TIERS = {"core", "extension", "reference"}
 SUPPORT_LEVELS = {"native", "compatible"}
-WRITE_ACCESS = {"transactional", "create_only", "runtime"}
+# `versioned`: written in place by a tool that uses Git as its history (the
+# `kb` layer): per-file atomic replace with a hash precondition, no journal.
+WRITE_ACCESS = {"transactional", "create_only", "runtime", "versioned"}
 CORE_TRANSACTION_TYPES = {
     "autoresearch",
     "base",
@@ -47,6 +49,7 @@ CORE_TRANSACTION_TYPES = {
     "setup",
 }
 TRANSACTION_TYPES = CORE_TRANSACTION_TYPES | {
+    "git",
     "none",
     "runtime_cache",
     "transport",
@@ -715,7 +718,7 @@ def _validate_capability(
                 _error(
                     "invalid_value",
                     f"{entry_location}.access",
-                    "access must be transactional, create_only, or runtime",
+                    "access must be transactional, create_only, runtime, or versioned",
                 )
             )
         if isinstance(pattern, str):
@@ -795,6 +798,7 @@ def _validate_capability(
         any(
             isinstance(entry, dict)
             and entry.get("access") in {"transactional", "create_only"}
+            and not (transaction_type == "git" and entry.get("access") == "create_only")
             for entry in write_scope
         )
         and transaction_type not in CORE_TRANSACTION_TYPES
@@ -804,6 +808,16 @@ def _validate_capability(
                 "unsupported_core_transaction",
                 f"{location}.transaction_type",
                 "transaction-backed write scopes must use a core operation type",
+            )
+        )
+    if any(
+        isinstance(entry, dict) and entry.get("access") == "versioned" for entry in write_scope
+    ) and transaction_type != "git":
+        errors.append(
+            _error(
+                "inconsistent_transaction",
+                f"{location}.transaction_type",
+                "versioned write scopes must use transaction_type=git",
             )
         )
 

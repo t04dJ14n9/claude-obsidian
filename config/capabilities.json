@@ -674,6 +674,49 @@
         "{python}",
         "tests/test_retrieve.py"
       ]
+    },
+    {
+      "id": "kb",
+      "tier": "extension",
+      "implementation_paths": [
+        "skills/kb/SKILL.md",
+        "scripts/kb.py",
+        "claude_obsidian/kb/cli.py"
+      ],
+      "read_scope": [
+        "plugin:skills/kb/**",
+        "vault:**"
+      ],
+      "write_scope": [
+        {
+          "pattern": "vault:resources/sources/**",
+          "access": "create_only"
+        },
+        {
+          "pattern": "vault:**",
+          "access": "versioned"
+        }
+      ],
+      "needs": {
+        "shell": true,
+        "network": true
+      },
+      "transaction_type": "git",
+      "confirmation": {
+        "mutation": "operation_scope",
+        "network_egress": "explicit",
+        "destructive": "forbidden"
+      },
+      "configuration": {
+        "path_requirements": [],
+        "external_commands": [
+          "git"
+        ]
+      },
+      "verification_command": [
+        "{python}",
+        "tests/test_kb.py"
+      ]
     }
   ]
 }
