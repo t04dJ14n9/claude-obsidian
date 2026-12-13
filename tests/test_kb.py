@@ -601,6 +601,10 @@ class RecheckTests(VaultCase):
         self.assertEqual("changed", claims.compare(meta, {}, fresh)[0])
         abs_page = capture.Payload(b"<a>[v1]</a> <a>[v2]</a> <a>[v3]</a>", "html", "x", resource="https://arxiv.org/abs/2401.12345")
         self.assertEqual("changed", claims.compare({"x-kb-arxiv": "2401.12345", "x-kb-arxiv-version": 2}, {}, abs_page)[0])
+        lookalike = capture.Payload(abs_page.data, "html", "x", resource="https://evil.example/arxiv.org/abs/2401.12345")
+        self.assertNotIn("arXiv", claims.compare({"x-kb-arxiv": "2401.12345", "x-kb-arxiv-version": 2}, {}, lookalike)[1])
+        self.assertTrue(claims.is_arxiv_host("https://export.arxiv.org/abs/1"))
+        self.assertFalse(claims.is_arxiv_host("https://arxiv.org.evil.example/abs/1"))
 
 
 # --------------------------------------------------------------------------- verify, agent, ARIS, CLI

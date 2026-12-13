@@ -17,6 +17,7 @@ Network checks run only with `--fetch` and only for hosts in
 from __future__ import annotations
 
 import re
+import urllib.parse
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -113,9 +114,15 @@ def check_sources(vault: Vault, note_path: Path, *, fetch: bool = False) -> tupl
     return checks, updates
 
 
+def is_arxiv_host(url: str | None) -> bool:
+    """True when the URL's host is arxiv.org or one of its subdomains."""
+    host = (urllib.parse.urlsplit(url or "").hostname or "").lower().rstrip(".")
+    return host == "arxiv.org" or host.endswith(".arxiv.org")
+
+
 def compare(meta: dict[str, Any], entry: dict[str, Any], fresh: capture.Payload) -> tuple[str, str]:
     arxiv = meta.get("x-kb-arxiv")
-    if arxiv and fresh.kind == "html" and "arxiv.org" in (fresh.resource or ""):
+    if arxiv and fresh.kind == "html" and is_arxiv_host(fresh.resource):
         versions = [int(v) for v in ARXIV_VERSION.findall(fresh.data.decode("utf-8", "replace"))]
         known = meta.get("x-kb-arxiv-version")
         if versions and known:
