@@ -48,14 +48,14 @@ Implicit discovery from inside the product tree always fails, even under a
 
 ## Canonical skills
 
-All 15 skills live at `skills/<name>/SKILL.md`. They use the portable Agent
+All 16 skills live at `skills/<name>/SKILL.md`. They use the portable Agent
 Skills frontmatter subset: exactly `name` and `description`. Do not add mirrored
 files under `commands/`; Claude invokes plugin skills by namespaced names such
 as `/claude-obsidian:wiki`.
 
 Core workflows are `wiki`, `save`, `wiki-ingest`, `wiki-query`, and
 `wiki-lint`. Extensions are `autoresearch`, `canvas`, `defuddle`, `wiki-fold`,
-`wiki-mode`, `wiki-retrieve`, and `wiki-cli`. Reference skills are
+`wiki-mode`, `wiki-retrieve`, `wiki-cli`, and `kb`. Reference skills are
 `obsidian-markdown`, `obsidian-bases`, and `think`.
 
 ## Mutation protocol
@@ -69,7 +69,14 @@ One logical knowledge operation is one recoverable transaction:
 5. Report the operation ID and exact changed paths.
 
 Do not use direct shared writes, the deprecated `wiki-lock.sh` helper, or
-generic lifecycle auto-commits. Git checkpointing is separate and explicit.
+generic lifecycle auto-commits.
+
+The `kb` extension (fork-only, `claude_obsidian/kb/`, `scripts/kb.py`) is a
+separate vault format (an OKF 0.3 bundle selected by `kb.json`) with its own,
+lighter write model: Git is the history; each command plans, then writes each
+file atomically after re-checking its hash, under one lock, and adds one
+`log.md` entry. It never touches `wiki/`, `.raw/` or `.vault-meta/`, and the
+transaction protocol above does not apply to `kb` vaults. See `docs/kb.md`. Git checkpointing is separate and explicit.
 Raw source payloads are create-only; `.raw/.manifest.json` is the only mutable
 legacy raw metadata file. Destructive repairs, remote egress, and canonical
 research merges require explicit consent.

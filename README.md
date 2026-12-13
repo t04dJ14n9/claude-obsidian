@@ -2,7 +2,7 @@
   claude-obsidian: a free, open-source AI second brain for Obsidian and Claude Code, by Agrici Daniel.
   Drop in sources and Claude reads, links and files them into a connected knowledge graph of plain Markdown you own.
   Personal knowledge management (PKM), AI note-taking and a local-first wiki, based on Andrej Karpathy's LLM Wiki pattern.
-  15 skills and 3 agents. Works in Claude Code, Codex, OpenCode, Gemini, ZCode, Cursor and Windsurf. MIT licensed.
+  16 skills and 3 agents. Works in Claude Code, Codex, OpenCode, Gemini, ZCode, Cursor and Windsurf. MIT licensed.
 -->
 
 <img src="assets/readme/hero.svg" width="1200" height="420" alt="claude-obsidian, an AI second brain for Obsidian: files from inbox/, a pasted note and approved web research become linked notes in one safe transaction, a constellation of knowledge grows, and an answer is saved as a new note." />
@@ -17,7 +17,7 @@
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#see-the-vault">See the vault</a> ·
-  <a href="#15-skills-one-system">Skills</a> ·
+  <a href="#16-skills-one-system">Skills</a> ·
   <a href="#meet-the-crew">Agents</a> ·
   <a href="#nothing-gets-lost">Safety</a> ·
   <a href="#shape-the-vault-to-the-way-you-think">Modes</a> ·
@@ -66,7 +66,7 @@ The result is a normal Obsidian vault that stays useful with or without an AI: b
 
 ## Install
 
-<img src="assets/readme/install.svg" width="1200" height="420" alt="Installing claude-obsidian: a terminal adds the marketplace and installs the plugin, an inventory fills with all 15 skills and the 3 agents march in. /claude-obsidian:wiki previews the new vault first and creates it only after you approve. PRESS START." />
+<img src="assets/readme/install.svg" width="1200" height="420" alt="Installing claude-obsidian: a terminal adds the marketplace and installs the plugin, an inventory fills with all 16 skills and the 3 agents march in. /claude-obsidian:wiki previews the new vault first and creates it only after you approve. PRESS START." />
 
 You need [Claude Code](https://claude.com/product/claude-code), Python 3.11 or newer and, for the visual side, [Obsidian](https://obsidian.md). Install the plugin with two commands. This is the fork
 [t04dJ14n9/claude-obsidian](https://github.com/t04dJ14n9/claude-obsidian); its
@@ -132,7 +132,7 @@ Version 3.0.0 alone used the plugin name `agricidaniel-obsidian`. If you install
 
 </details>
 
-## 15 skills, one system
+## 16 skills, one system
 
 <img src="assets/readme/skills.svg" width="1200" height="420" alt="The 15 claude-obsidian skills as planets orbiting the vault crystal: 5 core workflows, 7 extensions and 3 reference skills. The crew visits each one by saucer while the skill log ticks to 15 of 15." />
 
@@ -153,7 +153,7 @@ Talk to it in plain words, or call any skill by name with `/claude-obsidian:<ski
 </details>
 
 <details>
-<summary><b>Extend the workflow</b> (7)</summary>
+<summary><b>Extend the workflow</b> (8)</summary>
 <br />
 
 | Skill | What it does |
@@ -165,6 +165,7 @@ Talk to it in plain words, or call any skill by name with `/claude-obsidian:<ski
 | `wiki-mode` | Sets how new notes are filed: Generic, LYT, PARA or Zettelkasten |
 | `wiki-retrieve` | Local BM25 search with optional reranking |
 | `wiki-cli` | Reads and searches through the official Obsidian command line |
+| `kb` | A separate, lighter knowledge base that is an OKF 0.3 bundle: PARA and maps of content, one folder per paper or book with Lumiere highlights, FSRS recall review, Git as the history. Runs on native Windows. See [docs/kb.md](docs/kb.md) |
 
 </details>
 

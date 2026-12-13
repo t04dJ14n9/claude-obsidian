@@ -7,6 +7,18 @@ implementation record for older releases.
 
 ## [Unreleased]
 
+### Added
+
+- `kb`, an opt-in light knowledge base layer (`claude_obsidian/kb/`,
+  `scripts/kb.py`, `skills/kb/`, `docs/kb.md`). It keeps an OKF 0.3 bundle
+  with PARA folders and maps of content, one visible folder per paper or
+  book, Lumiere highlight sync, an OKF lint, claim rechecks, FSRS-6 review
+  from daily notes, agent setup inventory and ARIS de-duplication. Standard
+  library only, runs on native Windows, and uses Git as its transaction log.
+- Contract schema: write access `versioned` and transaction type `git`, for
+  capabilities whose writes are recorded by Git rather than the transaction
+  engine.
+
 ## [3.1.0] - 2026-11-15
 
 First release of the fork https://github.com/t04dJ14n9/claude-obsidian. Every
