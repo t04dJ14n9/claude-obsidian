@@ -104,6 +104,9 @@ Read `wiki/meta/ledgers/claim-ledger.json` and
   [the vault's link style](../wiki/references/link-style.md), such as `[[Page#Heading]]`; include the underlying source page or evidence locator
   when present.
 - Distinguish vault evidence from your inference with explicit wording.
+- When the answer is about architecture, a flow, states, or a timeline, lead
+  with a [Mermaid diagram](../wiki/references/diagrams.md) built only from the
+  cited evidence.
 - If the vault cannot answer, name the missing evidence and stop. Suggest
   `wiki-ingest` or `autoresearch` as a separate, consented workflow.
 

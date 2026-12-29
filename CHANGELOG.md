@@ -9,6 +9,12 @@ implementation record for older releases.
 
 ### Added
 
+- Diagrams: ingest, save, query, and obsidian-markdown prefer Mermaid for
+  architecture, flows, states, and timelines, in pages and chat answers.
+  `skills/wiki/references/diagrams.md` covers picking the diagram type,
+  marking proposed parts, labels that render in Obsidian, GitHub, and VS Code,
+  and checking syntax with `mmdc`, since lint skips fenced code.
+
 - Markdown link style: when `.obsidian/app.json` sets `"useMarkdownLinks": true`,
   ingest, save, fold, and query write vault links as relative Markdown links
   with GitHub heading slugs (`[Use Postgres](../decisions/Storage.md#use-postgres)`),

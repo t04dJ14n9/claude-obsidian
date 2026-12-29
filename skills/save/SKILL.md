@@ -50,6 +50,8 @@ selected vault's `wiki/` directory.
    `source` for material summary, or `session` for approved conversation
    content. Use declarative prose, internal links in
    [the vault's link style](../wiki/references/link-style.md), and honest frontmatter.
+   Show architecture, flows, states, and timelines as
+   [Mermaid diagrams](../wiki/references/diagrams.md) rather than prose alone.
 
 If the material has no durable value or is already represented, report that and
 offer a no-op. Honor the user's choice if they still want it saved.

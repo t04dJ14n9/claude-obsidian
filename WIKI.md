@@ -104,6 +104,8 @@ vault's dashboards and conventions understand.
 - Embeds use `![[Attachment.ext]]`.
 - Callouts use `> [!type] Title`.
 - Fenced code is data; link-like text inside it is not a graph edge.
+- Architecture, flows, states, and timelines are drawn as Mermaid diagrams, as
+  described in `skills/wiki/references/diagrams.md`.
 - Prefer basename links only when the basename is unique. Use a vault-relative
   path when duplicates would be ambiguous.
 

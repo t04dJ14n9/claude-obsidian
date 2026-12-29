@@ -128,6 +128,8 @@ Read only the reference needed for the current request:
 - [dataview.md](references/dataview.md) for an existing optional Dataview setup;
 - [link-style.md](references/link-style.md) before writing links to vault
   files: wikilinks, or Markdown links when Obsidian's `useMarkdownLinks` is on;
+- [diagrams.md](references/diagrams.md) before explaining architecture, flow,
+  states, or timelines, in a page or a chat answer: Mermaid is preferred;
 - [knowledge-recipes.md](references/knowledge-recipes.md) for cited glossary or
   consolidation work;
 - [coordination.md](references/coordination.md) for external editors or multiple

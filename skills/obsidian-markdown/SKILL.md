@@ -130,6 +130,9 @@ flowchart LR
 ```
 ````
 
+Mermaid is the preferred way to show architecture, flows, states, and
+timelines; follow [diagrams.md](../wiki/references/diagrams.md).
+
 Standard CommonMark/GFM headings, lists, tasks, tables, code fences, and
 footnotes remain valid. Avoid HTML when native Markdown is sufficient.
 

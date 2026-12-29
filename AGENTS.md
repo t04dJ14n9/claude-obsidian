@@ -74,7 +74,7 @@ research merges require explicit consent.
 
 Use Obsidian Flavored Markdown: flat YAML properties, `YYYY-MM-DD` dates,
 wikilinks (relative Markdown links when the vault sets `useMarkdownLinks`),
-embeds, and valid callouts. Never fabricate evidence locators,
+embeds, valid callouts, and Mermaid diagrams for architecture and flows. Never fabricate evidence locators,
 quotations, page numbers, or confidence.
 
 ## Verification
